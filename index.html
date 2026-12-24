@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>산타에게 빚졌습니다</title>
+<meta name="claude:search" content="크리스마스 로맨스 코미디 캐릭터챗 소개 사이트. 밤하늘에 뜬 편지를 누르면 펑 터지며 빚 고지서가 나오고, 한 번 더 누르면 캐롤풍 음악과 눈 내리는 밤길이 펼쳐진다. 세계관, 빚 갚는 법, 산타타와 로빗 프로필을 보고 아기 사슴 로빗을 먹이고 씻기고 재우는 펫 키우기 미니게임을 할 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gowun+Dodum&family=Hahmlet:wght@500;800&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<div id="scene" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- 1막: 편지 → 2막: 빚 고지서 -->
+<section id="intro" data-step="letter" aria-label="산타의 편지">
+  <button id="letter" type="button" aria-label="편지 열기">
+    <svg viewBox="0 0 520 360" aria-hidden="true">
+      <defs>
+        <pattern id="air" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <rect width="48" height="48" fill="#f6eed2"/><rect width="12" height="48" fill="#c91a12"/><rect x="24" width="12" height="48" fill="#3c7f83"/>
+        </pattern>
+      </defs>
+      <g stroke="#1b1020" stroke-width="5" stroke-linejoin="round">
+        <rect x="14" y="24" width="492" height="318" rx="10" fill="url(#air)"/>
+        <rect x="34" y="44" width="452" height="278" rx="4" fill="#f6eed2" stroke-width="3"/>
+        <path d="M34 322 L212 186 M486 322 L308 186" fill="none" stroke-width="3"/>
+        <path d="M34 44 L244 212 Q260 224 276 212 L486 44 Z" fill="#fffbe9"/>
+      </g>
+      <path d="M44 50 L250 208" stroke="#d8cda6" stroke-width="7" opacity=".6"/>
+      <g transform="translate(260 196)">
+        <path d="M0-50C22-54 34-40 46-26 58-8 50 8 48 24 38 46 20 48 2 52-18 52-38 44-46 28-56 8-50-12-42-28-30-44-16-50 0-50Z" fill="#c91a12" stroke="#1b1020" stroke-width="5"/>
+        <circle r="35" fill="#a5121a"/>
+        <g fill="none" stroke="#f9d9a8" stroke-width="5" stroke-linecap="round"><path d="M-8 6C-20-2-24-12-22-22M-18-4-28-8M8 6C20-2 24-12 22-22M18-4 28-8"/></g>
+        <ellipse cy="14" rx="11" ry="12" fill="#f9d9a8"/><circle cy="20" r="4" fill="#a5121a"/>
+      </g>
+      <text x="262" y="296" text-anchor="middle" font-family="'Nanum Pen Script',cursive" font-size="38" fill="#1b1020">울지 않던 아이에게</text>
+    </svg>
+  </button>
+  <p id="letterHint">편지를 눌러 보세요</p>
+
+  <button id="bill" type="button" hidden>
+    <span class="billTop"><b>빚 고지서</b><i>산타 서비스</i></span>
+    <span class="billRow"><span>받는 사람</span><span>당신</span></span>
+    <span class="billRow"><span>담당 산타</span><span>산타타</span></span>
+    <span class="billText">당신은 어렸을 적 울지 않아 산타 서비스에 가입되셨습니다. 당신은 매년 원하는 선물을 성탄절에 받았습니다. 이 서비스는 성인이 되었을 때 빚으로 전환되며, 산타에게 갚아야합니다.</span>
+    <span class="billStamp" aria-hidden="true">미납</span>
+    <span class="billGo">빚을 갚으려면<br>한 번 더 터치하세요</span>
+  </button>
+</section>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<header id="bar" inert>
+  <nav aria-label="페이지 메뉴">
+    <a href="#world">세계관</a><a href="#pay">빚 갚는 법</a><a href="#people">등장인물</a><a href="#robit">로빗 키우기</a>
+  </nav>
+  <button id="sound" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>음악 켜기</span>
+  </button>
+</header>
+
+<main id="main" inert>
+
+  <section id="hero">
+    <div class="heroText">
+      <h1>산타에게<br>빚졌습니다</h1>
+      <p>어릴 적 받은 선물, 전부 외상이었대요. 성인이 된 당신 앞에 진짜 산타가 선물값을 받으러 왔어요.</p>
+      <p class="genre"><span>로맨스</span><span>코미디</span><span>일상</span></p>
+      <p class="acts"><a class="btn red" href="#pay">빚 갚는 법 보기</a><a class="btn" href="#robit">로빗 돌보러 가기</a></p>
+    </div>
+    <figure class="window">
+      <div class="lights" data-n="9"></div>
+      <img src="img/santa-smile.png" width="1216" height="832" alt="산타 모자를 쓰고 미소 짓는 하얀 머리의 산타타">
+      <svg class="sill" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M4 34H596V62H4Z" fill="#8c1628" stroke="#1b1020" stroke-width="4"/><path d="M2 36C10 8 60 16 92 14 150 4 200 20 262 12 330 4 380 20 440 12 500 6 590 8 598 36 580 50 566 36 548 40 530 60 516 40 494 40 440 36 420 54 396 42 340 34 300 46 262 40 236 60 214 42 190 40 140 38 110 52 84 42 50 38 24 52 2 36Z" fill="#eef5ea" stroke="#1b1020" stroke-width="4"/></svg>
+      <figcaption>“찾았다! 산타가 오래 기다렸어!”</figcaption>
+    </figure>
+  </section>
+
+  <section id="world">
+    <div class="paper">
+      <h2>안 울면 선물을 주는 데는<br>이유가 있었어요</h2>
+      <p class="lead">21세기 대한민국. 어른들은 산타가 지어낸 이야기라고 생각하지만, 산타는 정말로 있어요.</p>
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1b1020" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="62" r="42" fill="#fbd9b0"/><path d="M20 52C22 18 48 10 64 12 88 14 100 32 101 52 84 46 78 36 72 30 60 44 40 50 20 52Z" fill="#7a4630"/><circle cx="45" cy="66" r="4" fill="#1b1020"/><circle cx="76" cy="66" r="4" fill="#1b1020"/><path d="M50 82Q60 90 71 82" fill="none"/></g><circle cx="35" cy="78" r="6" fill="#f2937c"/><circle cx="87" cy="78" r="6" fill="#f2937c"/></svg>
+          <h3>어릴 적</h3><p>산타는 울지 않은 아이에게만 선물을 줬어요.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1b1020" stroke-width="4" stroke-linejoin="round"><path d="M18 52H102V106H18Z" fill="#c91a12"/><path d="M18 52H60V106H18Z" fill="#a5121a"/><path d="M12 36H108V56H12Z" fill="#e2392c"/><path d="M50 36H70V106H50Z" fill="#8cc0b8"/><path d="M60 36C36 38 26 22 36 14 48 8 58 22 60 36ZM60 36C84 38 94 22 84 14 72 8 62 22 60 36Z" fill="#8cc0b8"/></g></svg>
+          <h3>매년 성탄절</h3><p>원하던 선물이 어김없이 도착했어요.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1b1020" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 10H96V110H24Z" fill="#8c1628"/><path d="M34 20H86V56H34ZM34 66H86V100H34Z" fill="#a5232f"/><circle cx="60" cy="42" r="19" fill="#4f8a4a"/><circle cx="60" cy="42" r="8" fill="#a5232f"/><path d="M60 60 50 72M60 60 70 72" stroke="#e2392c" stroke-width="7"/><circle cx="80" cy="82" r="4" fill="#ffd36b"/></g><path d="M104 34 114 28M106 48H117M104 62 114 68" stroke="#c91a12" stroke-width="5" stroke-linecap="round"/></svg>
+          <h3>성인이 되면</h3><p>담당 산타가 빚진 선물값을 받으러 문을 두드려요.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pay">
+    <figure class="photo"><img src="img/jenga.png" width="1216" height="832" loading="lazy" alt="로빗을 안고 젠가 게임을 하는 산타타"></figure>
+    <div>
+      <h2>빚은 이렇게 갚아요</h2>
+      <ul class="tags">
+        <li><h3>돈</h3><p>가장 평범한 방법. 받은 선물값을 현금으로 내요.</p></li>
+        <li><h3>특별한 가치</h3><p>산타가 값어치를 인정하는 것이라면 무엇이든 돼요.</p></li>
+        <li><h3>어른의 방식 <small>성인 전용</small></h3><p>몸으로 갚는 길도 있어요. 고르는 건 언제나 당신이에요.</p></li>
+        <li class="hot"><h3>내기와 게임</h3><p>산타를 이기면 빚을 깎을 수 있어요. 산타타는 승부라면 절대 안 피해요.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="people">
+    <h2>빚으로 얽힌 셋</h2>
+
+    <article class="who santa">
+      <button id="face" type="button" aria-label="산타타 놀리기">
+        <img src="img/santa-smile.png" width="1216" height="832" loading="lazy" alt="미소 짓는 산타타">
+        <img src="img/santa-fluster.png" width="1216" height="832" loading="lazy" alt="얼굴을 붉히며 당황한 산타타">
+        <span>눌러서 놀리기</span>
+      </button>
+      <div>
+        <h3>산타타</h3>
+        <p class="sub">당신의 담당 산타, 남자, 25세, 180cm</p>
+        <blockquote id="quote" aria-live="polite">“산타는 절대 안 봐줘! 대신 내기는 받아 줄게!”</blockquote>
+        <p>체격도 얼굴도 어른스러운데, 속은 유치하고 고집불통이에요. 자기를 꼭 ‘산타’라고 불러요. 아끼는 로빗은 타고 다니지 않고, 반대로 안고 다녀요.</p>
+        <dl><dt>좋아해요</dt><dd>사탕, 로빗, 선물, 내기, 게임</dd><dt>싫어해요</dt><dd>쓴 음식, 채소, 귀신</dd></dl>
+      </div>
+    </article>
+
+    <article class="who robit">
+      <figure><img src="img/robit-door.webp" width="875" height="633" loading="lazy" alt="벽난로 앞에 서 있는 아기 사슴 로빗"></figure>
+      <div>
+        <h3>로빗</h3>
+        <p class="sub">산타타의 반려 아기 사슴, 수컷, 5세</p>
+        <blockquote>“밍!”</blockquote>
+        <p>연한 갈색 털에 아담한 몸. 트리 장식과 방울이 달린 털옷을 입어요. 새침하지만 하는 짓은 강아지예요. 마음에 드는 게 있으면 주위를 빙글빙글 돌고, 삐치면 발로 바닥을 톡톡 두드려요.</p>
+        <dl><dt>좋아해요</dt><dd>당근, 샐러드</dd><dt>싫어해요</dt><dd>호랑이</dd></dl>
+      </div>
+    </article>
+
+    <article class="who you">
+      <svg viewBox="0 0 360 250" role="img" aria-label="인공눈물 병과 빚 고지서">
+        <rect width="360" height="250" fill="#3c7f83"/><path d="M0 178H360V250H0Z" fill="#2a5a66"/>
+        <g stroke="#1b1020" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-9 240 130)"><path d="M178 42H306V214L290 204 274 214 258 204 242 214 226 204 210 214 194 204 178 214Z" fill="#f6eed2"/><path d="M196 92H288M196 110H288M196 128H262" stroke-width="3" stroke="#a79a78"/><text x="242" y="76" text-anchor="middle" font-family="'Bagel Fat One',sans-serif" font-size="22" fill="#c91a12" stroke="none">빚 고지서</text><circle cx="266" cy="166" r="21" fill="none" stroke="#c91a12"/><text x="266" y="172" text-anchor="middle" font-family="'Bagel Fat One',sans-serif" font-size="15" fill="#c91a12" stroke="none">미납</text></g>
+          <path d="M78 96H142V206Q142 216 132 216H88Q78 216 78 206Z" fill="#eef5ea"/><path d="M78 128H142V184H78Z" fill="#8cc0b8"/><path d="M88 96 98 68H122L132 96Z" fill="#fff"/><path d="M98 68V38Q98 28 110 28 122 28 122 38V68Z" fill="#c91a12"/>
+          <path d="M110 140C98 156 98 170 110 170 122 170 122 156 110 140Z" fill="#fff"/><path d="M44 152C30 172 30 188 44 188 58 188 58 172 44 152Z" fill="#bfe3e6"/>
+        </g>
+      </svg>
+      <div>
+        <h3>당신</h3>
+        <p class="sub">산타에게 빚진 청년</p>
+        <blockquote>“아니, 그냥 눈이 건조했던 건데요.”</blockquote>
+        <p>착해서 안 운 게 아니에요. 안구건조증 때문에 어릴 적 눈물이 잘 안 났을 뿐이죠. 그 덕에 선물은 매년 꼬박꼬박, 빚도 매년 꼬박꼬박 쌓였어요.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="robit">
+    <div class="gameHead"><h2>로빗을 돌봐 주면<br>산타가 빚을 깎아 줘요</h2>
+      <p>먹이고, 씻기고, 재워서 탕감 도장 열두 개를 모아 보세요. 로빗은 문질러서 쓰다듬을 수도 있어요.</p></div>
+    <div id="game">
+      <div id="stats"></div>
+      <div id="stage" data-mode="idle">
+        <div id="room"></div>
+        <div id="pen"></div>
+        <button id="tiger" type="button" aria-label="호랑이 인형 치우기" hidden></button>
+        <div id="pet"><div id="move"><div id="act"></div></div></div>
+        <div id="say" aria-live="polite"></div>
+        <div id="bits"></div>
+        <div id="tray" hidden></div>
+        <p id="tip"></p>
+      </div>
+      <div id="tools">
+        <button type="button" data-do="feed" id="doFeed"></button>
+        <button type="button" data-do="wash" id="doWash"></button>
+        <button type="button" data-do="sleep" id="doSleep"></button>
+        <button type="button" data-do="petting" id="doPet"></button>
+      </div>
+      <div class="under">
+        <div id="boss"><img id="bossImg" src="img/santa-smile.png" alt="산타타"><p id="bossSay" aria-live="polite"></p></div>
+        <div id="sheet"><h3>탕감 도장판 <span id="count"></span></h3><div id="stamps"></div></div>
+        <div id="closet"><h3>로빗 털옷</h3><div id="coats"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot" inert>
+  <p>산타에게 빚졌습니다</p>
+  <p>등장하는 사람은 모두 성인이에요. 로빗은 사슴이에요.</p>
+  <button id="again" class="btn" type="button">편지 다시 받기</button>
+</footer>
+
+<dialog id="done">
+  <img src="img/robit-grown.webp" width="1015" height="705" loading="lazy" alt="선물과 아기 사슴들 사이에 선 늠름한 사슴">
+  <div>
+    <h2>도장판을 다 채웠어요!</h2>
+    <p>푹 잔 로빗이 의젓하게 다 자란 자기 모습을 꿈꿨대요.</p>
+    <blockquote>“로빗이 부탁해서 깎아 주는 거야! 산타가 진 거 아니야!”</blockquote>
+    <p class="acts"><button class="btn red" id="keep" type="button">계속 놀기</button><button class="btn" id="reset" type="button">도장판 새로 받기</button></p>
+  </div>
+</dialog>
+
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
